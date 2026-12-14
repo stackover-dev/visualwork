@@ -2,7 +2,6 @@ $file = (Resolve-Path "AP-logis\ESlogis\ESlogis4.html").Path
 $html = [System.IO.File]::ReadAllText($file, [System.Text.Encoding]::UTF8)
 $links = @("./Truck.html", "./Truckv2.html", "./bluecard.html", "./CERTAINTY-up.html")
 $state = @{ idx = 0 }
-
 $updated = [regex]::Replace($html, '(<a\b[^>]*\bclass=(?:"[^"]*\bcard\b[^"]*"|card\b)[^>]*\bhref=)(?:"[^"]*"|''[^'']*''|[^\s>]+)', {
     param($m)
     if ($state.idx -lt $links.Count) {
@@ -12,7 +11,6 @@ $updated = [regex]::Replace($html, '(<a\b[^>]*\bclass=(?:"[^"]*\bcard\b[^"]*"|ca
     }
     return $m.Value
 })
-
 if ($state.idx -eq 4) {
     [System.IO.File]::WriteAllText($file, $updated, (New-Object System.Text.UTF8Encoding $false))
     Write-Host "성공: 카드 링크 4곳이 무손실로 업데이트되었습니다." -ForegroundColor Green
